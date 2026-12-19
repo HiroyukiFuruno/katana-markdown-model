@@ -1,7 +1,7 @@
 # kmm-canonical-fixtures Specification
 
 ## Purpose
-TBD - created by archiving change stabilize-canonical-fixtures. Update Purpose after archive.
+Use shared Markdown examples to verify that parsing produces the expected document structure across releases.
 ## Requirements
 ### Requirement: KMM defines canonical fixtures
 

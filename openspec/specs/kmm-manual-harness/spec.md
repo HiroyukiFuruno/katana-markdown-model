@@ -1,7 +1,7 @@
 # kmm-manual-harness Specification
 
 ## Purpose
-TBD - created by archiving change prepare-manual-harness. Update Purpose after archive.
+Let developers inspect a parsed document before a release while keeping inspection tools outside the published library.
 ## Requirements
 ### Requirement: KMM provides a structure inspection harness
 

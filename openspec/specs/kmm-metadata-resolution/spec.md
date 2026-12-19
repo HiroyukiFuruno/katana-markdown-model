@@ -1,7 +1,7 @@
 # kmm-metadata-resolution Specification
 
 ## Purpose
-TBD - created by archiving change finalize-metadata-resolution-contract. Update Purpose after archive.
+Represent resolved, unresolved and conflicting metadata so consumers can distinguish each outcome without losing input.
 ## Requirements
 ### Requirement: KMM exposes complete metadata resolution states
 
