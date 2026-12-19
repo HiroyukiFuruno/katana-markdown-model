@@ -6,6 +6,10 @@ fmt:
 fmt-check:
     {{CARGO}} fmt --all -- --check
 
+# Enforce the shared 200-line implementation limit on changed worktree files
+file-length:
+    python3 scripts/hooks/file_length.py --worktree
+
 # Run Clippy with zero warnings
 lint:
     {{CARGO}} clippy -j {{JOBS}} --workspace --all-targets --all-features --locked -- -D warnings
@@ -30,10 +34,12 @@ openspec-check:
 # Validate hook and release cleanup contracts and regression cases
 contract-checks:
     bash scripts/hooks/test-validate-issue-and-dependency-contract.sh
+    python3 scripts/hooks/test_file_length.py
     bash scripts/release/test-cleanup-after-release.sh
+    just harness-contract-check
 
 # Local quality gate
-check: fmt-check lint ast-lint test openspec-check
+check: fmt-check file-length lint ast-lint test openspec-check
     @echo "All checks passed"
 
 # Release readiness gate without publishing
