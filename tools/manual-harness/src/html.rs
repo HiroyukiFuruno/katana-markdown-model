@@ -12,29 +12,7 @@ impl HtmlRenderer {
 
 fn render(document: &HarnessDocument) -> String {
     format!(
-        r#"<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KMM Manual Harness</title>
-<style>{}</style>
-</head>
-<body>
-<header>
-  <h1>KMM Manual Harness</h1>
-  <p>{}</p>
-</header>
-<main>
-  <section class="pane source"><h2>Markdown</h2><pre>{}</pre></section>
-  <section class="pane nodes"><h2>KMM Nodes</h2>{}</section>
-  <section class="pane detail"><h2>Selected Node</h2><div id="node-detail"></div></section>
-  <section class="pane metadata"><h2>Metadata</h2>{}</section>
-</main>
-<script>{}</script>
-</body>
-</html>
-"#,
+        include_str!("harness.html"),
         style(),
         escape(&document.path),
         escape(&document.source),
@@ -74,35 +52,7 @@ fn render_metadata(items: &[String]) -> String {
 
 fn script(nodes: &[HarnessNode]) -> String {
     let json = serde_json::to_string(nodes).expect("harness nodes must serialize");
-    format!(
-        r##"
-const nodes = {json};
-const detail = document.querySelector("#node-detail");
-const buttons = Array.from(document.querySelectorAll(".node"));
-function selectNode(index) {{
-  const node = nodes[index];
-  buttons.forEach((button) => button.classList.toggle("selected", button.dataset.index == index));
-  detail.innerHTML = `
-    <dl>
-      <dt>id</dt><dd>${{node.id}}</dd>
-      <dt>kind</dt><dd>${{node.kind}}</dd>
-      <dt>source range</dt><dd>${{node.byte_start}}..${{node.byte_end}}</dd>
-      <dt>line-column</dt><dd>${{node.start_line}}:${{node.start_column}}..${{node.end_line}}:${{node.end_column}}</dd>
-      <dt>fingerprint</dt><dd>${{node.fingerprint}}</dd>
-    </dl>
-    <h3>raw snippet</h3>
-    <pre>${{escapeHtml(node.raw)}}</pre>
-  `;
-}}
-function escapeHtml(value) {{
-  return value.replace(/[&<>"']/g, (char) => ({{
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
-  }}[char]));
-}}
-buttons.forEach((button) => button.addEventListener("click", () => selectNode(button.dataset.index)));
-selectNode(0);
-"##
-    )
+    format!("\nconst nodes = {json};\n{}", include_str!("harness.js"))
 }
 
 fn style() -> &'static str {
