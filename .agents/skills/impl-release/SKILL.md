@@ -13,7 +13,7 @@ This is the entry point for moving a KMM `vX.Y.Z` release from implementation th
 - Default branch: `master`.
 - KMM is library-only. Do not bring in CLI, UI, binary artifact, npm, PyPI, Homebrew, MCPB, or editor extension release flows.
 - Publication targets are the `katana-markdown-model` crate, GitHub Release, and `docs/release-notes/<version>.md`.
-- Release integration branches use `release/vX.Y.Z`; support branches use `feature/vX.Y.Z-<short-slug>`.
+- Use only `release/*` branches. Keep related work on the same `release/vX.Y.Z` branch.
 - Release PRs are created from `release/vX.Y.Z` to `master`.
 
 ## Stop Rules
@@ -24,7 +24,7 @@ Stop and ask the user when any of these are true:
 - An API change, public DTO change, compatibility break, or responsibility-boundary change is needed but not covered by OpenSpec tasks.
 - The work would add CLI, rendering, export, UI framework, or downstream repository dependencies to KMM.
 - User-side setup or credentials are required, such as `CARGO_REGISTRY_TOKEN` or publication permission.
-- The next step is externally visible: commit, push, merge, or publish.
+- A commit, push, merge or publication requires authorization outside the user's current request.
 
 ## References
 
@@ -102,21 +102,21 @@ Check:
 - `docs/release-readiness/<version>-*.md`
 - completed OpenSpec changes are archived
 
-Before creating the PR, report the changes and verification results to the user and stop.
+Report the changes and verification results before creating the PR. Ask for approval only if the release request does not already cover the PR.
 
 After user approval, create the PR:
 
 ```bash
 cd /Users/hiroyuki_furuno/works/private/katana-markdown-model
 git push -u origin release/vX.Y.Z
-gh pr create --base master --head release/vX.Y.Z --title "Prepare vX.Y.Z release"
+rtk proxy gh pr create --draft --base master --head release/vX.Y.Z --title "Prepare vX.Y.Z release" --body-file "$body_file"
 ```
 
 The PR body must state that publication has not been performed yet, and include `just release-check`, fixture-test, and optional structure-inspection results.
 
 ## Phase 4: Pre-Merge Check
 
-Before merge, verify:
+While the PR is a draft, request `@codex review` and perform a self-review. Retrieve comments, reviews and all review threads. Fix and verify issues, push changes and reply to and resolve each thread. Recheck the latest HEAD for outstanding feedback and zero open P0/P1 findings before marking the PR Ready for review. Then verify the following checks on that HEAD.
 
 - `release-preflight` passes
 - `Test and Build (macos-latest)` passes
@@ -129,7 +129,7 @@ Merge only after user approval.
 
 ```bash
 cd /Users/hiroyuki_furuno/works/private/katana-markdown-model
-gh pr merge --merge --delete-branch <PR-number-or-url>
+rtk proxy gh pr merge --merge <PR-number-or-url>
 git switch master
 git pull --ff-only origin master
 ```
@@ -171,7 +171,7 @@ Report:
 - GitHub Release URL
 - crates.io version
 - deleted local branches
-- deleted remote branches
+- remote branches retained or deleted by explicit request
 - deleted worktrees
 - retained branches and reasons
 - issues deferred to the next version

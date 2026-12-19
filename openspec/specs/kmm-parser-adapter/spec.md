@@ -1,7 +1,7 @@
 # kmm-parser-adapter Specification
 
 ## Purpose
-TBD - created by archiving change lock-parser-adapter-strategy. Update Purpose after archive.
+Keep parser implementation details private while preserving document behavior, including emoji data, through contract tests.
 ## Requirements
 ### Requirement: KMM hides parser internals behind an adapter
 

@@ -1,7 +1,7 @@
 # kmm-downstream-handoff Specification
 
 ## Purpose
-TBD - created by archiving change prepare-downstream-handoff-contract. Update Purpose after archive.
+Specify how consumers receive document metadata and which component owns viewing, export, rendering and synchronization.
 ## Requirements
 ### Requirement: KMM defines downstream handoff contracts
 

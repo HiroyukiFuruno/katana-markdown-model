@@ -42,6 +42,12 @@ cd /Users/hiroyuki_furuno/works/private/katana-markdown-model
 just harness-up /Users/hiroyuki_furuno/works/private/katana/assets/fixtures/sample.md
 ```
 
+Each run writes an independent HTML file under `tmp/manual-harness/run.<id>/index.html`.
+The Cargo build is placed in a disposable temporary target and is removed after the
+command, while the generated HTML remains readable. Set
+`KMM_MANUAL_HARNESS_OUTPUT_ROOT` to choose another directory for the run outputs.
+`harness-check` uses the same disposable-target cleanup without writing HTML.
+
 ## Fixture Inspection Procedure
 
 1. Confirm that the Markdown input shows KatanA `sample.md`.

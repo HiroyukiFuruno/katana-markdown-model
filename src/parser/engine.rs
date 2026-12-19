@@ -86,6 +86,11 @@ impl<'a> ParserCursor<'a> {
         if self.is_footnote_definition() {
             return self.footnote_definition();
         }
+        self.collection_or_paragraph()
+    }
+
+    fn collection_or_paragraph(&mut self) -> KmmNodeKind {
+        let line = self.current().text.as_str();
         if self.is_table_start() {
             return self.table();
         }

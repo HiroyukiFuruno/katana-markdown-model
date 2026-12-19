@@ -1,5 +1,5 @@
 ---
-name: commit_and_push
+name: kmm-commit-and-push
 description: Commit and push katana-markdown-model changes after verification.
 ---
 

@@ -1,7 +1,7 @@
 # kmm-document-model Specification
 
 ## Purpose
-TBD - created by archiving change bootstrap-kmm-document-model. Update Purpose after archive.
+Define the renderer-neutral document model shared by KatanA consumers and the responsibilities of each component.
 ## Requirements
 ### Requirement: KMM exposes a renderer-neutral document model
 

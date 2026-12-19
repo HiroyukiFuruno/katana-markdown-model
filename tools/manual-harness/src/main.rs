@@ -46,6 +46,17 @@ fn markdown_path() -> PathBuf {
 }
 
 fn output_path() -> Result<PathBuf, HarnessError> {
+    if let Some(path) = std::env::var_os("KMM_MANUAL_HARNESS_OUTPUT") {
+        let path = PathBuf::from(path);
+        if let Some(parent) = path
+            .parent()
+            .filter(|parent| !parent.as_os_str().is_empty())
+        {
+            std::fs::create_dir_all(parent)
+                .map_err(|source| HarnessError::CreateDirectory(parent.to_path_buf(), source))?;
+        }
+        return Ok(path);
+    }
     let directory = std::env::current_dir()
         .map_err(HarnessError::CurrentDirectory)?
         .join("target")

@@ -1,7 +1,7 @@
 # kmm-v0-1-0-release Specification
 
 ## Purpose
-TBD - created by archiving change publish-v0-1-0-release. Update Purpose after archive.
+Describe the prerequisites for the initial release and how maintainers prepare release branches and verify publication.
 ## Requirements
 ### Requirement: KMM releases v0.1.0 only after prerequisite changes are complete
 
